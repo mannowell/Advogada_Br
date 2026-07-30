@@ -1,32 +1,60 @@
-# React + TypeScript + Vite
+# Dra. Ana Soares da Costa — Advocacia de Imigração
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Landing page profissional para advogada de imigração portuguesa, especializada em ajudar famílias brasileiras a migrar para Portugal.
 
-Currently, two official plugins are available:
+## 🚀 Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Vite** + **React 19** + **TypeScript**
+- **Tailwind CSS v4** — design system com paleta gold/sage/ink
+- **Lucide React** — ícones SVG modernos
+- Deploy via Bolt / Vercel / Netlify
 
-## React Compiler
+## ✨ Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- ✅ Hero com foto, CTA e estatísticas (25+ anos, 3.500+ famílias)
+- ✅ Cards de serviços (D7, D8, D2, Trabalho, Cidadania, Família)
+- ✅ Triagem de elegibilidade interativa (quiz multi-passo)
+- ✅ Depoimentos com rating
+- ✅ FAQ expansível
+- ✅ Agendamento com seleção de serviço + calendário + métodos de pagamento
+- ✅ Responsivo (mobile-first)
+- ✅ Animações suaves (fade-up, scale-in)
+- ✅ Modo escuro no hero/footer
+- ✅ WhatsApp integrado
 
-## Expanding the Oxlint configuration
+## 🛠️ Desenvolvimento
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 🏗️ Build
+
+```bash
+npm run build
+```
+
+## 📁 Estrutura
+
+```
+src/
+├── components/
+│   ├── Header.tsx        # Navbar sticky com menu mobile
+│   ├── Hero.tsx          # Seção principal com foto e CTA
+│   ├── Services.tsx      # Grid de serviços com hover
+│   ├── About.tsx         # Sobre + highlights
+│   ├── EligibilityQuiz.tsx # Quiz interativo em 5 passos
+│   ├── Testimonials.tsx  # Depoimentos com estrelas
+│   ├── FAQ.tsx           # Accordion de perguntas
+│   ├── Booking.tsx       # Agendamento + pagamento
+│   └── Footer.tsx        # Footer completo
+├── App.tsx               # Layout principal
+├── index.css              # Tailwind + design tokens + utilitários
+└── main.tsx               # Entry point
+```
+
+## 🔗 Links
+
+- Site original (Bolt): https://advogada-br-pt.bolt.host
+- WhatsApp: +351 917 666 929
