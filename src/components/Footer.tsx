@@ -1,4 +1,4 @@
-import { ShieldCheck, Mail, Phone, MapPin, Globe, MessageCircle, ExternalLink } from 'lucide-react'
+import { ShieldCheck, Globe, MessageCircle, ExternalLink } from 'lucide-react'
 
 const quickLinks = [
   { label: 'Home', href: '#hero' },
@@ -16,13 +16,6 @@ const services = [
   'Visto de Trabalho',
   'Cidadania Portuguesa',
   'Reagrupamento Familiar',
-]
-
-const contacts = [
-  { icon: Phone, label: '+351 917 666 929', href: 'tel:+351917666929' },
-  { icon: Phone, label: 'WhatsApp', href: 'https://wa.me/351917666929' },
-  { icon: Mail, label: 'contato@draanacosta.pt', href: 'mailto:contato@draanacosta.pt' },
-  { icon: MapPin, label: 'Lisboa, Portugal · São Paulo, Brasil', href: '#' },
 ]
 
 export default function Footer() {

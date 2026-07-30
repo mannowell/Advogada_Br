@@ -1,4 +1,4 @@
-import { Calendar, CreditCard, ArrowRight, CheckCircle, Wallet, Building, Landmark, BanknoteIcon, Loader2 } from 'lucide-react'
+import { Calendar, CreditCard, Wallet, Landmark, BanknoteIcon } from 'lucide-react'
 
 const paymentMethods = [
   { icon: CreditCard, label: 'Cartão de Crédito Brasileiro', detail: 'parcelado' },
