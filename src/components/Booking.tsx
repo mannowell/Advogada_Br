@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Calendar, CreditCard, Wallet, Landmark, BanknoteIcon, CheckCircle } from 'lucide-react'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3010'
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3010' : '')
 
 const consultas = [
   { id: 'avaliacao', label: 'Consulta de Avaliação', desc: 'Análise completa do seu perfil', price: 150 },

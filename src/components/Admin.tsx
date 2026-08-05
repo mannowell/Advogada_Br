@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { ShieldCheck, LogOut, Trash2, CheckCircle, Clock, Users, CalendarCheck, RefreshCw } from 'lucide-react'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3010'
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3010' : '')
 
 interface Lead {
   id: string
