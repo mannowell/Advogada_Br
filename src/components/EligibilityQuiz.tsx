@@ -98,6 +98,7 @@ export default function EligibilityQuiz() {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '' })
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
+  const [started, setStarted] = useState(false)
 
   const selectOption = (value: string) => {
     const newAnswers = { ...answers, [questions[step].id]: value }
@@ -133,6 +134,7 @@ export default function EligibilityQuiz() {
     setResult(null)
     setShowForm(false)
     setSent(false)
+    setStarted(false)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -175,7 +177,7 @@ export default function EligibilityQuiz() {
   }
 
   // Intro screen
-  if (step === 0 && Object.keys(answers).length === 0) {
+  if (!started) {
     return (
       <section id="quiz" className="bg-ink-50 py-24">
         <div className="container-x max-w-xl text-center">
@@ -186,7 +188,7 @@ export default function EligibilityQuiz() {
           <p className="mt-4 text-ink-600">
             Responda a algumas perguntas simples e receba uma recomendação personalizada.
           </p>
-          <button onClick={() => setStep(0)} className="btn-primary mt-8">
+          <button onClick={() => setStarted(true)} className="btn-primary mt-8">
             Começar Triagem <ArrowRight className="h-4 w-4" />
           </button>
         </div>
