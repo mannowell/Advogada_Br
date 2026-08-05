@@ -100,7 +100,15 @@ export default function Booking() {
 
           {/* CTA */}
           <div className="mt-8 flex flex-col gap-3">
-            <button className="btn-primary w-full">
+            <button
+              className="btn-primary w-full"
+              onClick={() =>
+                window.open(
+                  `https://wa.me/351917666929?text=${encodeURIComponent('Olá Dra. Ana! 👋 Quero agendar uma consulta. Pode ajudar-me?')}`,
+                  '_blank'
+                )
+              }
+            >
               <Calendar className="h-4 w-4" /> Agendar Consulta
             </button>
             <a

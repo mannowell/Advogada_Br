@@ -4,7 +4,7 @@ const testimonials = [
   {
     name: 'Ricardo Almeida',
     location: 'São Paulo, Brasil',
-    text: 'I arrived lost with so many rules. Dra. Ana explained everything in a way I understood at once. In 4 months my D7 was approved and my whole family was in Portugal. No complications, no scares.',
+    text: 'Cheguei perdido com tantas regras. A Dra. Ana explicou tudo de um jeito que entendi na hora. Em 4 meses meu D7 foi aprovado e minha família inteira estava em Portugal. Sem complicações, sem sustos.',
     rating: 5,
     type: 'Visto D7',
   },

@@ -87,8 +87,8 @@ export default function Footer() {
       {/* Bottom */}
       <div className="border-t border-ink-800">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-ink-400 sm:flex-row">
-          <p>© 2024 Dra. Ana Soares da Costa. Todos os direitos reservados.</p>
-          <p>All rights reserved. | Conselho Regional de Lisboa</p>
+          <p>© 2026 Dra. Ana Soares da Costa. Todos os direitos reservados.</p>
+          <p>Conselho Regional de Lisboa · Ordem dos Advogados</p>
         </div>
       </div>
     </footer>

@@ -135,9 +135,20 @@ export default function EligibilityQuiz() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!result) return
     setSending(true)
-    // Simulate sending
-    await new Promise((r) => setTimeout(r, 1500))
+    const mensagem = [
+      'Olá Dra. Ana! 👋 Fiz a triagem no site e recebi esta recomendação:',
+      '',
+      `*${results[result].title}*`,
+      '',
+      `Nome: ${formData.name}`,
+      `Email: ${formData.email}`,
+      formData.phone ? `Telefone/WhatsApp: ${formData.phone}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n')
+    window.open(`https://wa.me/351917666929?text=${encodeURIComponent(mensagem)}`, '_blank')
     setSending(false)
     setSent(true)
   }
