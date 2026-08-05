@@ -1,14 +1,68 @@
-import { Calendar, CreditCard, Wallet, Landmark, BanknoteIcon } from 'lucide-react'
+import { useState } from 'react'
+import { Calendar, CreditCard, Wallet, Landmark, BanknoteIcon, CheckCircle } from 'lucide-react'
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3010'
+
+const consultas = [
+  { id: 'avaliacao', label: 'Consulta de Avaliação', desc: 'Análise completa do seu perfil', price: 150 },
+  { id: 'revisao', label: 'Revisão de Processo', desc: 'Já iniciou? Nós revisamos', price: 200 },
+  { id: 'familiar', label: 'Consultoria Familiar', desc: 'Para toda a família', price: 250 },
+  { id: 'cidadania', label: 'Pack Cidadania', desc: 'Processo completo', price: 500 },
+]
 
 const paymentMethods = [
-  { icon: CreditCard, label: 'Cartão de Crédito Brasileiro', detail: 'parcelado' },
-  { icon: BanknoteIcon, label: 'Transferência Bancária Brasil', detail: 'Pix' },
-  { icon: Wallet, label: 'Boleto Bancário', detail: 'Vence em 3 dias' },
-  { icon: CreditCard, label: 'Cartão Internacional', detail: 'Stripe' },
-  { icon: Landmark, label: 'Transferência IBAN', detail: 'N26 / Revolut / Millennium' },
+  { id: 'pix', icon: BanknoteIcon, label: 'Transferência Bancária Brasil', detail: 'Pix' },
+  { id: 'boleto', icon: Wallet, label: 'Boleto Bancário', detail: 'Vence em 3 dias' },
+  { id: 'cartao', icon: CreditCard, label: 'Cartão Internacional', detail: 'Stripe' },
+  { id: 'iban', icon: Landmark, label: 'Transferência IBAN', detail: 'N26 / Revolut / Millennium' },
 ]
 
 export default function Booking() {
+  const [tipo, setTipo] = useState<string | null>(null)
+  const [metodo, setMetodo] = useState<string | null>(null)
+  const [nome, setNome] = useState('')
+  const [email, setEmail] = useState('')
+  const [telefone, setTelefone] = useState('')
+  const [data, setData] = useState('')
+  const [hora, setHora] = useState('')
+  const [enviando, setEnviando] = useState(false)
+  const [enviado, setEnviado] = useState(false)
+  const [erro, setErro] = useState('')
+
+  const consulta = consultas.find((c) => c.id === tipo)
+
+  const agendar = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!tipo || !metodo || !nome) {
+      setErro('Escolha o tipo de consulta, o método de pagamento e preencha o nome.')
+      return
+    }
+    setErro('')
+    setEnviando(true)
+    try {
+      const r = await fetch(`${API_URL}/api/agendamentos`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome,
+          email,
+          telefone,
+          tipoConsulta: consulta!.label,
+          data,
+          hora,
+          metodoPagamento: paymentMethods.find((m) => m.id === metodo)!.label,
+          valor: consulta!.price,
+        }),
+      })
+      if (!r.ok) throw new Error('api')
+      setEnviado(true)
+    } catch {
+      setErro('Não foi possível registar o agendamento. Tenta novamente ou fala no WhatsApp.')
+    } finally {
+      setEnviando(false)
+    }
+  }
+
   return (
     <section id="contact" className="bg-white py-20">
       <div className="container-x max-w-2xl">
@@ -22,106 +76,153 @@ export default function Booking() {
           </p>
         </div>
 
-        <div className="card overflow-hidden p-6 sm:p-8 mt-10">
-          {/* Step 1: Service Selection */}
-          <div>
-            <div className="mb-4 flex items-center justify-between">
-              <span className="label-field">Tipo de Consulta</span>
-              <span className="text-xs text-ink-400">Passo 1 de 3</span>
+        {enviado ? (
+          <div className="card mt-10 p-8 text-center">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage-100 text-sage-600 animate-scale-in">
+              <CheckCircle className="h-8 w-8" />
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {[
-                { label: 'Consulta de Avaliação', desc: 'Análise completa do seu perfil', price: '€150' },
-                { label: 'Revisão de Processo', desc: 'Já iniciou? Nós revisamos', price: '€200' },
-                { label: 'Consultoria Familiar', desc: 'Para toda a família', price: '€250' },
-                { label: 'Pack Cidadania', desc: 'Processo completo', price: '€500' },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  className="flex items-start gap-4 rounded-xl border border-ink-200 p-4 text-left transition-all hover:border-gold-400"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-100 text-gold-600">
-                    <Calendar className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-serif text-base font-semibold text-ink-900">{item.label}</p>
-                    <p className="text-xs text-ink-500">{item.desc}</p>
-                    <p className="mt-1 text-sm font-semibold text-gold-600">{item.price}</p>
-                  </div>
-                </button>
-              ))}
-            </div>
+            <h3 className="mt-5 font-serif text-2xl text-ink-900">Agendamento recebido! 🎉</h3>
+            <p className="mt-2 text-ink-600">
+              A Dra. Ana recebeu o seu pedido e entrará em contacto para confirmar e enviar os dados de pagamento.
+            </p>
+            <button onClick={() => { setEnviado(false); setTipo(null); setMetodo(null); setNome(''); setEmail(''); setTelefone(''); setData(''); setHora(''); }} className="btn-ghost mt-6">
+              Fazer novo agendamento
+            </button>
           </div>
-
-          {/* Step 2: Calendar (simplified) */}
-          <div className="mt-8 border-t border-ink-100 pt-6">
-            <span className="label-field">Escolha o melhor dia e hora para si</span>
-            <p className="text-xs text-ink-400 mb-4">Domingos e dias passados não estão disponíveis.</p>
-            <div className="rounded-xl border border-ink-200 bg-ink-50 p-6 text-center">
-              <p className="text-sm text-ink-500 mb-4">Calendário interativo — selecione uma data</p>
-              <div className="grid grid-cols-7 gap-1">
-                {['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((d) => (
-                  <div key={d} className="py-1 text-xs font-semibold text-ink-400">{d}</div>
-                ))}
-                {Array.from({ length: 35 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className={`rounded-lg py-2 text-sm transition-colors ${
-                      i >= 2 && i <= 20
-                        ? 'cursor-pointer hover:bg-gold-100 hover:text-gold-800'
-                        : 'text-ink-200'
-                    } ${i === 5 ? 'bg-gold-500 text-white' : ''}`}
+        ) : (
+          <form onSubmit={agendar} className="card overflow-hidden p-6 sm:p-8 mt-10">
+            {/* Step 1: Service Selection */}
+            <div>
+              <div className="mb-4 flex items-center justify-between">
+                <span className="label-field">Tipo de Consulta</span>
+                <span className="text-xs text-ink-400">Passo 1 de 3</span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {consultas.map((item) => (
+                  <button
+                    type="button"
+                    key={item.id}
+                    onClick={() => setTipo(item.id)}
+                    className={`flex items-start gap-4 rounded-xl border p-4 text-left transition-all hover:border-gold-400 ${
+                      tipo === item.id ? 'border-gold-500 bg-gold-50' : 'border-ink-200'
+                    }`}
                   >
-                    {i + 1}
-                  </div>
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-100 text-gold-600">
+                      <Calendar className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="font-serif text-base font-semibold text-ink-900">{item.label}</p>
+                      <p className="text-xs text-ink-500">{item.desc}</p>
+                      <p className="mt-1 text-sm font-semibold text-gold-600">€{item.price}</p>
+                    </div>
+                  </button>
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* Payment Methods */}
-          <div className="mt-8 border-t border-ink-100 pt-6">
-            <span className="label-field">Pagamento em segundos</span>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {paymentMethods.map((method) => (
-                <div
-                  key={method.label}
-                  className="flex items-center gap-3 rounded-lg border border-ink-200 p-3 transition-colors hover:border-gold-400"
-                >
-                  <method.icon className="h-5 w-5 shrink-0 text-gold-600" />
-                  <div>
-                    <p className="text-sm font-medium text-ink-900">{method.label}</p>
-                    <p className="text-xs text-ink-400">{method.detail}</p>
-                  </div>
+            {/* Step 2: Data e hora */}
+            <div className="mt-8 border-t border-ink-100 pt-6">
+              <span className="label-field">Escolha o melhor dia e hora para si</span>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="label-field">Data</label>
+                  <input
+                    type="date"
+                    className="input-field"
+                    value={data}
+                    onChange={(e) => setData(e.target.value)}
+                  />
                 </div>
-              ))}
+                <div>
+                  <label className="label-field">Hora</label>
+                  <input
+                    type="time"
+                    className="input-field"
+                    value={hora}
+                    onChange={(e) => setHora(e.target.value)}
+                  />
+                </div>
+              </div>
             </div>
-          </div>
 
-          {/* CTA */}
-          <div className="mt-8 flex flex-col gap-3">
-            <button
-              className="btn-primary w-full"
-              onClick={() =>
-                window.open(
-                  `https://wa.me/351917666929?text=${encodeURIComponent('Olá Dra. Ana! 👋 Quero agendar uma consulta. Pode ajudar-me?')}`,
-                  '_blank'
-                )
-              }
-            >
-              <Calendar className="h-4 w-4" /> Agendar Consulta
-            </button>
-            <a
-              href="https://wa.me/351917666929"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp w-full inline-flex justify-center"
-            >
-              Prefiro falar no WhatsApp
-            </a>
-          </div>
-        </div>
+            {/* Step 3: Dados de contacto */}
+            <div className="mt-8 border-t border-ink-100 pt-6">
+              <span className="label-field">Os seus dados</span>
+              <div className="mt-3 space-y-3">
+                <input
+                  type="text"
+                  className="input-field"
+                  placeholder="Nome completo *"
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  required
+                />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <input
+                    type="email"
+                    className="input-field"
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                  <input
+                    type="tel"
+                    className="input-field"
+                    placeholder="WhatsApp (com DDI)"
+                    value={telefone}
+                    onChange={(e) => setTelefone(e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Payment Methods */}
+            <div className="mt-8 border-t border-ink-100 pt-6">
+              <span className="label-field">Pagamento</span>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                {paymentMethods.map((method) => (
+                  <button
+                    type="button"
+                    key={method.id}
+                    onClick={() => setMetodo(method.id)}
+                    className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors hover:border-gold-400 ${
+                      metodo === method.id ? 'border-gold-500 bg-gold-50' : 'border-ink-200'
+                    }`}
+                  >
+                    <method.icon className="h-5 w-5 shrink-0 text-gold-600" />
+                    <div>
+                      <p className="text-sm font-medium text-ink-900">{method.label}</p>
+                      <p className="text-xs text-ink-400">{method.detail}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {erro && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{erro}</p>}
+
+            {/* CTA */}
+            <div className="mt-8 flex flex-col gap-3">
+              <button type="submit" disabled={enviando} className="btn-primary w-full">
+                {enviando ? (
+                  <>Registando...</>
+                ) : (
+                  <><Calendar className="h-4 w-4" /> Agendar Consulta {consulta && `· €${consulta.price}`}</>
+                )}
+              </button>
+              <a
+                href="https://wa.me/351917666929"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp w-full inline-flex justify-center"
+              >
+                Prefiro falar no WhatsApp
+              </a>
+            </div>
+          </form>
+        )}
       </div>
     </section>
   )
 }
+

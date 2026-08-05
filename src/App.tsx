@@ -7,6 +7,7 @@ import EligibilityQuiz from './components/EligibilityQuiz'
 import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
 import Booking from './components/Booking'
+import Admin from './components/Admin'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/depoimentos" element={<Testimonials />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/contato" element={<Booking />} />
+            <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Hero />} />
           </Routes>
         </main>

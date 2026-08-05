@@ -1,4 +1,5 @@
 import { ArrowRight, BadgeCheck, Briefcase, Globe, Landmark, FileText, IdCard, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const services = [
   {
@@ -79,10 +80,13 @@ export default function Services() {
                 ))}
               </ul>
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-xs text-ink-400">Aprovação: {service.time}</span>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-gold-600">
+                <span className="text-xs text-ink-400">Prazo: {service.time}</span>
+                <Link
+                  to="/contato"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-gold-600"
+                >
                   Saiba mais <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
+                </Link>
               </div>
             </div>
           ))}

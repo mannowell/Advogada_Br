@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle, Send, Loader2 } from 'lucide-react'
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3010'
+
 const questions = [
   {
     id: 'income',
@@ -137,6 +139,25 @@ export default function EligibilityQuiz() {
     e.preventDefault()
     if (!result) return
     setSending(true)
+
+    // 1. Guardar o lead no painel da Dra. Ana
+    try {
+      await fetch(`${API_URL}/api/leads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: formData.name,
+          email: formData.email,
+          telefone: formData.phone,
+          visto: results[result].title,
+          respostas: answers,
+        }),
+      })
+    } catch {
+      // API offline — o WhatsApp continua a funcionar como alternativa
+    }
+
+    // 2. Abrir WhatsApp com a recomendação (bónus de conversão)
     const mensagem = [
       'Olá Dra. Ana! 👋 Fiz a triagem no site e recebi esta recomendação:',
       '',

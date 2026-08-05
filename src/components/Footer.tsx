@@ -91,6 +91,9 @@ export default function Footer() {
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-ink-400 sm:flex-row">
           <p>© 2026 Dra. Ana Costa. Todos os direitos reservados.</p>
           <p>Conselho Regional de Lisboa · Ordem dos Advogados</p>
+          <Link to="/admin" className="underline-offset-2 hover:underline">
+            🔒 Área da Advogada
+          </Link>
         </div>
       </div>
     </footer>
