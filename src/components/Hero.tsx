@@ -1,4 +1,5 @@
 import { ArrowRight, Award, Users, Star, CheckCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const stats = [
   { icon: Award, value: '25+', label: 'Anos de Experiência' },
@@ -29,14 +30,14 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-300">
-            Dra. Ana Soares da Costa — Advogada portuguesa especializada em imigração. 
+            Dra. Ana Costa — Advogada portuguesa especializada em imigração. 
             Da primeira dúvida até à chegada a Portugal, acompanhamos cada passo do seu processo.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#quiz" className="btn-primary">
+            <Link to="/triagem" className="btn-primary">
               Descubra seu Visto <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
             <a
               href="https://wa.me/351917666929"
               target="_blank"
@@ -65,8 +66,8 @@ export default function Hero() {
             <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-gold-500/20 to-sage-500/20 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">
               <img
-                src="https://images.pexels.com/photos/7841431/pexels-photo-7841431.jpeg?auto=compress&cs=tinysrgb&h=900&w=650"
-                alt="Dra. Ana Soares da Costa - Advogada de Imigração"
+                src="/dra.jpg"
+                alt="Dra. Ana Costa - Advogada de Imigração"
                 className="aspect-[4/5] w-full object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/90 to-transparent p-5">
@@ -75,7 +76,7 @@ export default function Hero() {
                     <CheckCircle className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="font-serif text-base font-semibold text-white">Dra. Ana Soares da Costa</p>
+                    <p className="font-serif text-base font-semibold text-white">Dra. Ana Costa</p>
                     <p className="text-xs text-gold-300">Conselho Regional de Lisboa</p>
                   </div>
                 </div>

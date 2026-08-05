@@ -1,12 +1,14 @@
 import { ShieldCheck, Globe, MessageCircle, ExternalLink } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const quickLinks = [
-  { label: 'Home', href: '#hero' },
-  { label: 'Serviços', href: '#services' },
-  { label: 'Sobre', href: '#about' },
-  { label: 'Depoimentos', href: '#testimonials' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contato', href: '#contact' },
+  { label: 'Início', to: '/' },
+  { label: 'Serviços', to: '/servicos' },
+  { label: 'Sobre', to: '/sobre' },
+  { label: 'Triagem', to: '/triagem' },
+  { label: 'Depoimentos', to: '/depoimentos' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'Contato', to: '/contato' },
 ]
 
 const services = [
@@ -24,15 +26,15 @@ export default function Footer() {
       <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div className="lg:col-span-2">
-          <a href="/" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-500 text-ink-950">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-serif text-lg font-semibold text-white">Dra. Ana Soares da Costa</span>
+              <span className="font-serif text-lg font-semibold text-white">Dra. Ana Costa</span>
               <p className="text-xs uppercase tracking-[0.18em] text-gold-400">Advocacia de Imigração</p>
             </div>
-          </a>
+          </Link>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-300">
             Há mais de 25 anos a ajudar famílias brasileiras a migrar para Portugal 
             com segurança, clareza e total cumprimento da lei.
@@ -55,13 +57,13 @@ export default function Footer() {
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Links</p>
           <nav className="space-y-2.5 text-sm">
             {quickLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
+              <Link
+                key={link.to}
+                to={link.to}
                 className="block text-ink-300 transition-colors hover:text-white"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -71,14 +73,14 @@ export default function Footer() {
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Serviços</p>
           <div className="space-y-3 text-sm">
             {services.map((s) => (
-              <a
+              <Link
                 key={s}
-                href="#services"
+                to="/servicos"
                 className="flex items-start gap-2.5 text-ink-300 transition-colors hover:text-white"
               >
                 <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                 <span>{s}</span>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -87,7 +89,7 @@ export default function Footer() {
       {/* Bottom */}
       <div className="border-t border-ink-800">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-ink-400 sm:flex-row">
-          <p>© 2026 Dra. Ana Soares da Costa. Todos os direitos reservados.</p>
+          <p>© 2026 Dra. Ana Costa. Todos os direitos reservados.</p>
           <p>Conselho Regional de Lisboa · Ordem dos Advogados</p>
         </div>
       </div>

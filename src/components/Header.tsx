@@ -1,40 +1,47 @@
 import { useState } from 'react'
 import { Menu, X, ShieldCheck } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
 
 const navLinks = [
-  { label: 'Home', href: '#hero' },
-  { label: 'Serviços', href: '#services' },
-  { label: 'Sobre', href: '#about' },
-  { label: 'Depoimentos', href: '#testimonials' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contato', href: '#contact' },
+  { label: 'Início', to: '/' },
+  { label: 'Serviços', to: '/servicos' },
+  { label: 'Sobre', to: '/sobre' },
+  { label: 'Triagem', to: '/triagem' },
+  { label: 'Depoimentos', to: '/depoimentos' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'Contato', to: '/contato' },
 ]
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
+  const location = useLocation()
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/90 backdrop-blur-md">
       <div className="container-x flex h-16 items-center justify-between">
-        <a href="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink-900 text-gold-400">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <span className="font-serif text-lg font-semibold text-ink-900 hidden sm:inline-flex">
-            Dra. Ana Soares da Costa
+            Dra. Ana Costa
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900"
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:bg-ink-100 hover:text-ink-900 ${
+                location.pathname === link.to
+                  ? 'bg-ink-100 text-ink-900'
+                  : 'text-ink-700'
+              }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -62,14 +69,16 @@ export default function Header() {
         <div className="border-t border-ink-100 bg-white px-5 pb-6 pt-2 shadow-lg lg:hidden">
           <nav className="flex flex-col gap-1">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.to}
+                to={link.to}
                 onClick={() => setIsOpen(false)}
-                className="rounded-xl px-4 py-3 text-sm font-medium text-ink-700 transition-colors hover:bg-ink-100"
+                className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors hover:bg-ink-100 ${
+                  location.pathname === link.to ? 'bg-ink-100 text-ink-900' : 'text-ink-700'
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <a
               href="https://wa.me/351917666929"

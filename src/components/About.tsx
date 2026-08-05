@@ -1,4 +1,5 @@
 import { CheckCircle, Scale, BookOpen, FileCheck } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const highlights = [
   {
@@ -39,7 +40,7 @@ export default function About() {
               Uma advogada reconhecida, com números que falam por si.
             </h2>
             <p className="mt-4 text-ink-600 leading-relaxed">
-              Sou a Dra. Ana Soares da Costa, advogada portuguesa com mais de 25 anos de experiência. 
+              Sou a Dra. Ana Costa, advogada portuguesa com mais de 25 anos de experiência. 
               Ajudo famílias brasileiras a migrar com segurança, clareza e sem burocracia escondida.
             </p>
             <p className="mt-4 text-ink-600 leading-relaxed">
@@ -75,9 +76,9 @@ export default function About() {
                 Responda a algumas perguntas simples e receba uma recomendação personalizada.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a href="#quiz" className="btn-primary">
+                <Link to="/triagem" className="btn-primary">
                   Fazer Triagem <CheckCircle className="h-4 w-4" />
-                </a>
+                </Link>
                 <a
                   href="https://wa.me/351917666929"
                   target="_blank"

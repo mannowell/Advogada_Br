@@ -1,4 +1,5 @@
 import { Star, Quote } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const testimonials = [
   {
@@ -89,7 +90,7 @@ export default function Testimonials() {
         <div className="mt-12 text-center">
           <p className="font-serif text-2xl text-ink-900">A próxima história de sucesso pode ser a sua</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="#quiz" className="btn-primary">Iniciar Triagem</a>
+            <Link to="/triagem" className="btn-primary">Iniciar Triagem</Link>
             <a href="https://wa.me/351917666929" target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
               Falar no WhatsApp
             </a>
